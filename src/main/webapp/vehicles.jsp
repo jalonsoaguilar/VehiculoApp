@@ -1,0 +1,44 @@
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<html>
+<head>
+    <title>Lista de Vehículos</title>
+</head>
+<body>
+    <h2>Agregar Vehículo</h2>
+    <form action="vehicles" method="post">
+        Marca: <input type="text" name="brand" /><br/>
+        Modelo: <input type="text" name="model" /><br/>
+        Año: <input type="text" name="year" /><br/>
+        Propietario: <input type="text" name="owner" /><br/>
+        Placa: <input type="text" name="plate" /><br/>
+        Color: <input type="text" name="color" /><br/>
+
+        <input type="submit" value="Agregar" />
+    </form>
+
+    <h2>Lista de Vehículos</h2>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Marca</th>
+            <th>Modelo</th>
+            <th>Año</th>
+            <th>Color</th>
+            <th>Placa</th>
+            <th>Propietario</th>
+        </tr>
+        <c:forEach var="vehicle" items="${vehicles}">
+            <tr>
+                <td>${vehicle.id}</td>
+                <td>${vehicle.brand}</td>
+                <td>${vehicle.model}</td>
+                <td>${vehicle.year}</td>
+                <td>${vehicle.owner}</td>
+                <td>${vehicle.plate}</td>
+                <td>${vehicle.color}</td>
+            </tr>
+        </c:forEach>
+    </table>
+</body>
+</html>
